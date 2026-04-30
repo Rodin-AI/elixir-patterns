@@ -1158,3 +1158,5 @@ end
 ```
 
 **Why it's OK here:** There's no conditional logic — every iteration tests the exact same behavior with a trivially predictable result. If one fails, the assertion message includes the specific value. The loop is purely for conciseness.
+
+<!-- PATTERN_COMPLETE -->

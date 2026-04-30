@@ -1035,3 +1035,5 @@ end
 ```
 
 **Why it's OK here:** The dispatch is by configured module (strategy pattern), not by data type. You want compile-time verification that the storage module implements all required operations. A protocol wouldn't help because the data going in is always the same type — it's the *implementation* that varies.
+
+<!-- PATTERN_COMPLETE -->
