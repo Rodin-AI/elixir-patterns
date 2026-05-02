@@ -132,8 +132,8 @@ defmodule MyApp.Schema do
   defmacro __using__(_) do
     quote do
       use Ecto.Schema
-      @primary_key {:id, :integer, autogenerate: true}  # Same as the default
-      @foreign_key_type :integer
+      @primary_key {:id, :id, autogenerate: true}  # Same as the default (:id resolves to integer)
+      @foreign_key_type :id
     end
   end
 end
