@@ -2,6 +2,29 @@
 
 Patterns extracted from the Elixir standard library source code — how the core team writes and organizes tests.
 
+## Contents
+
+1. [Module-Level Async Declaration](#1-module-level-async-declaration)
+2. [Parameterized Tests](#2-parameterized-tests)
+3. [Setup with `start_supervised/2`](#3-setup-with-start_supervised2)
+4. [Named Setup Functions (Composable Pipelines)](#4-named-setup-functions-composable-pipelines)
+5. [`on_exit` for Reversing Global Side Effects](#5-on_exit-for-reversing-global-side-effects)
+6. [Pattern Match Assertions](#6-pattern-match-assertions)
+7. [`assert_receive` / `refute_receive` for Process Communication](#7-assert_receive--refute_receive-for-process-communication)
+8. [Testing GenServers via Public API (No Internal State Inspection)](#8-testing-genservers-via-public-api-no-internal-state-inspection)
+9. [`catch_exit` for Testing Process Failures](#9-catch_exit-for-testing-process-failures)
+10. [`@tag capture_log: true` for Suppressing Expected Log Output](#10-tag-capture_log-true-for-suppressing-expected-log-output)
+11. [`capture_log` / `capture_io` for Content Assertions](#11-capture_log--capture_io-for-content-assertions)
+12. [`describe` Blocks for Logical Grouping](#12-describe-blocks-for-logical-grouping)
+13. [`ExUnit.CaseTemplate` for Shared Test Infrastructure](#13-exunitcasetemplate-for-shared-test-infrastructure)
+14. [`doctest` Integration](#14-doctest-integration)
+15. [`Process.sleep(:infinity)` as a Process Parking Pattern](#15-processsleepinfinity-as-a-process-parking-pattern)
+16. [Helper Functions for Test-Specific Behavior](#16-helper-functions-for-test-specific-behavior)
+17. [`@tag :tmp_dir` for Filesystem Tests](#17-tag-tmp_dir-for-filesystem-tests)
+18. [`assert_raise` with Message Matching](#18-assert_raise-with-message-matching)
+19. [`@moduletag` / `@describetag` for Cross-Cutting Configuration](#19-moduletag--describetag-for-cross-cutting-configuration)
+20. [Context Pattern Matching in Test Signatures](#20-context-pattern-matching-in-test-signatures)
+
 ---
 
 ## 1. Module-Level Async Declaration
@@ -1724,5 +1747,28 @@ end
 ```
 
 **Why:** Context destructuring signals "this test depends on external setup." If the test is self-contained, the pattern match is misleading — readers will look for setup that doesn't exist or isn't needed.
+
+## Decision Tree
+
+- If you are creating a new test module and need to decide on concurrency → [Module-Level Async Declaration](#1-module-level-async-declaration)
+- If the same logic must work across multiple configurations or backends → [Parameterized Tests](#2-parameterized-tests)
+- If your test needs a running process with guaranteed cleanup → [Setup with `start_supervised/2`](#3-setup-with-start_supervised2)
+- If setup has multiple independent steps that different describe blocks reuse → [Named Setup Functions](#4-named-setup-functions-composable-pipelines)
+- If your test modifies global state that must be restored regardless of outcome → [`on_exit` for Reversing Global Side Effects](#5-on_exit-for-reversing-global-side-effects)
+- If you care about the shape/structure of a result but not every field → [Pattern Match Assertions](#6-pattern-match-assertions)
+- If you need to test asynchronous message delivery between processes → [`assert_receive` / `refute_receive`](#7-assert_receive--refute_receive-for-process-communication)
+- If you are testing a GenServer and want tests that survive refactoring → [Testing GenServers via Public API](#8-testing-genservers-via-public-api-no-internal-state-inspection)
+- If you need to assert on OTP exit signals (timeouts, noproc, shutdown) → [`catch_exit`](#9-catch_exit-for-testing-process-failures)
+- If tests intentionally trigger error paths that produce noisy log output → [`@tag capture_log: true`](#10-tag-capture_log-true-for-suppressing-expected-log-output)
+- If you need to verify specific log or IO content was emitted → [`capture_log` / `capture_io`](#11-capture_log--capture_io-for-content-assertions)
+- If a module tests multiple public functions and needs logical organization → [`describe` Blocks](#12-describe-blocks-for-logical-grouping)
+- If multiple test modules share the same setup/teardown infrastructure → [`ExUnit.CaseTemplate`](#13-exunitcasetemplate-for-shared-test-infrastructure)
+- If your module has `iex>` examples that should be verified automatically → [`doctest` Integration](#14-doctest-integration)
+- If you need an inert process that exists only to be observed or killed → [`Process.sleep(:infinity)`](#15-processsleepinfinity-as-a-process-parking-pattern)
+- If the same 3-5 line test pattern repeats across multiple tests → [Helper Functions](#16-helper-functions-for-test-specific-behavior)
+- If tests create or modify files and need filesystem isolation → [`@tag :tmp_dir`](#17-tag-tmp_dir-for-filesystem-tests)
+- If you need to verify both the exception type and the user-facing message → [`assert_raise` with Message Matching](#18-assert_raise-with-message-matching)
+- If tests only run on certain platforms or you want to filter subsets → [`@moduletag` / `@describetag`](#19-moduletag--describetag-for-cross-cutting-configuration)
+- If you want to make test dependencies on setup context explicit → [Context Pattern Matching](#20-context-pattern-matching-in-test-signatures)
 
 <!-- PATTERN_COMPLETE -->
