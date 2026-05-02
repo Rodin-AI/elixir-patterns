@@ -2,6 +2,18 @@
 
 Patterns extracted from Ecto's query layer source code.
 
+## Contents
+
+1. [Named Query Functions — Composable Query Building](#1-named-query-functions--composable-query-building)
+2. [Query Piping — Schema to Query Pipeline](#2-query-piping--schema-to-query-pipeline)
+3. [Named Bindings — Position-Independent Composition](#3-named-bindings--position-independent-composition)
+4. [`dynamic/2` — Runtime-Constructed Predicates](#4-dynamic2--runtime-constructed-predicates)
+5. [`subquery/1` — Correlated Subqueries](#5-subquery1--correlated-subqueries)
+6. [`exclude/2` — Strip Clauses for Reuse](#6-exclude2--strip-clauses-for-reuse)
+7. [Bindingless Queries — Data-Driven Clauses](#7-bindingless-queries--data-driven-clauses)
+8. [`select_merge/3` — Augmenting Selects Dynamically](#8-select_merge3--augmenting-selects-dynamically)
+9. [`fragment/1` and `type/2` — Escape Hatches for DB-Specific Expressions](#9-fragment1-and-type2--escape-hatches-for-db-specific-expressions)
+
 ---
 
 ## 1. Named Query Functions — Composable Query Building
