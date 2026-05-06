@@ -457,7 +457,7 @@ Supervisor.init(children,
 **Code example from source:**
 ```elixir
 # Task defaults to :temporary — intentional one-shot work
-# (from task.ex:282)
+# (from task.ex:327)
 def child_spec(arg) do
   %{
     id: Task,

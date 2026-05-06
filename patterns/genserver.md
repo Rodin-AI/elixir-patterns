@@ -289,7 +289,7 @@ def start_link(default) when is_binary(default) do
   GenServer.start_link(__MODULE__, default)
 end
 
-# From agent.ex:246
+# From agent.ex:279
 @spec start_link((-> term), GenServer.options()) :: on_start
 def start_link(fun, options \\ []) when is_function(fun, 0) do
   GenServer.start_link(Agent.Server, fun, options)
